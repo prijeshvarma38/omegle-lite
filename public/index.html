@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Omegle‑Lite (Free)</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Omegle‑Lite</h1>
+    <p class="sub">Random 1‑to‑1 video chat (WebRTC + Socket.io)</p>
+  </header>
+
+  <main>
+    <section class="videos">
+      <video id="localVideo" autoplay playsinline muted></video>
+      <video id="remoteVideo" autoplay playsinline></video>
+    </section>
+
+    <section class="controls">
+      <button id="startBtn">Start</button>
+      <button id="nextBtn" disabled>Next</button>
+      <button id="micBtn" disabled>Mic: On</button>
+      <button id="camBtn" disabled>Cam: On</button>
+      <button id="endBtn" disabled>End</button>
+    </section>
+
+    <section class="chat">
+      <div id="chatLog" class="chat-log"></div>
+      <div class="chat-input">
+        <input id="chatInput" type="text" placeholder="Type a message…" disabled />
+        <button id="sendBtn" disabled>Send</button>
+      </div>
+    </section>
+
+    <section class="tips">
+      <details>
+        <summary>Tips & Safety</summary>
+        <ul>
+          <li>Works best on Chrome/Edge/Firefox and Safari 14+ on iOS.</li>
+          <li>On mobile, tap <strong>Start</strong> to allow camera & mic.</li>
+          <li>Use <strong>Next</strong> to skip. <strong>End</strong> to stop camera.</li>
+          <li>Don’t share personal info. Add a <strong>Report</strong> feature in production.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <small>Made with WebRTC + Socket.io. For learning/demo use.</small>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

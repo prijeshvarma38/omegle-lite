@@ -1,0 +1,87 @@
+:root {
+  --bg: #0b1016;
+  --card: #121924;
+  --text: #e7eef8;
+  --muted: #94a3b8;
+  --accent: #4f46e5;
+  --accent-2: #22c55e;
+  --danger: #ef4444;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, sans-serif;
+  line-height: 1.45;
+}
+header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #1f2937;
+  background: #0d1520;
+  position: sticky; top: 0; z-index: 5;
+}
+h1 { margin: 0; font-size: 22px; }
+.sub { margin: 4px 0 0 0; color: var(--muted); font-size: 13px; }
+main { padding: 16px; max-width: 1100px; margin: 0 auto; }
+.videos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+video {
+  width: 100%;
+  height: 45vh;
+  background: #0a0f16;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 1px solid #233044;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2) inset;
+}
+@media (max-width: 900px) {
+  .videos { grid-template-columns: 1fr; }
+  video { height: 36vh; }
+}
+.controls {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin: 14px 0 8px;
+}
+button {
+  padding: 10px 14px;
+  border: 1px solid #263142;
+  border-radius: 999px;
+  background: #111827;
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform .04s ease, background .2s ease, border .2s ease;
+}
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:hover:not(:disabled) { transform: translateY(-1px); }
+#startBtn { background: var(--accent); border-color: #3b36c4; }
+#nextBtn { background: #1f2937; }
+#micBtn { background: #1f2937; }
+#camBtn { background: #1f2937; }
+#endBtn { background: var(--danger); border-color: #b91c1c; }
+.chat {
+  background: var(--card);
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+  padding: 12px;
+}
+.chat-log {
+  height: 180px;
+  overflow: auto;
+  padding: 8px;
+  background: #0b1320;
+  border-radius: 12px;
+  border: 1px solid #1f2937;
+}
+.msg { margin: 6px 0; font-size: 14px; }
+.msg.me { color: var(--accent-2); }
+.msg.sys { color: var(--muted); font-style: italic; }
+.chat-input { display: flex; gap: 8px; margin-top: 8px; }
+input[type="text"] {
+  flex: 1; padding: 10px 12px; border-radius: 999px;
+  border: 1px solid #263142; background: #0f172a; color: var(--text);
+}
